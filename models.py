@@ -5,6 +5,7 @@ from datetime import date
 db = SQLAlchemy()
 
 
+# User Login Model
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
@@ -13,16 +14,19 @@ class User(db.Model):
     is_active = db.Column(db.Boolean, default=True, nullable=False)
 
 
+# Academic Year Model
 class AcademicYear(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(20), unique=True, nullable=False)
 
 
+# Branch Model
 class Branch(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(50), unique=True, nullable=False)
 
 
+# Division Model
 class Division(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(10), nullable=False)
@@ -40,6 +44,7 @@ class Division(db.Model):
     )
 
 
+# Teacher Model
 class Teacher(db.Model):
     id = db.Column(db.Integer, primary_key=True)
 
@@ -54,6 +59,7 @@ class Teacher(db.Model):
     employee_id = db.Column(db.String(50), unique=True)
 
 
+# Student Model
 class Student(db.Model):
     id = db.Column(db.Integer, primary_key=True)
 
@@ -74,12 +80,14 @@ class Student(db.Model):
     )
 
 
+# Subject Model
 class Subject(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     subject_name = db.Column(db.String(120), nullable=False)
     subject_code = db.Column(db.String(30), unique=True)
 
 
+# Class Subject Model
 class ClassSubject(db.Model):
     id = db.Column(db.Integer, primary_key=True)
 
@@ -96,6 +104,7 @@ class ClassSubject(db.Model):
     )
 
 
+# Teacher Assignment Model
 class TeacherAssignment(db.Model):
     id = db.Column(db.Integer, primary_key=True)
 
@@ -112,6 +121,7 @@ class TeacherAssignment(db.Model):
     )
 
 
+# Attendance Model
 class Attendance(db.Model):
     id = db.Column(db.Integer, primary_key=True)
 
@@ -147,4 +157,3 @@ class Attendance(db.Model):
             name="valid_attendance_status"
         )
     )
-
